@@ -52,3 +52,24 @@ Candidate issue logged: tool-call turns return content=null 10/10 with reasoning
 **Cutover mechanics receipt:** downloads SHA-256-verified by installer against Hub LFS pins (3 shards, 93.7 GB); configs patched with timestamped .bak pairs (hermes config.yaml, watchdog); profile rev f3c2800102146b59; dual-GPU migration sha a1830626f442a457a30c4c4695b4fd1e542c854e7ae14890f2bbf9ed3eb398d4. Rollback = files intact, one profile restart away.
 
 **Follow-ups logged (not yet done):** --calibrate + k8v4 trials gated on a genuinely idle window (Flux ruling: no tuning a working brain on vibes); RAM 64→96/128 GB would unlock UD-Q4_K_XL as the next fidelity rung; PR #42/#44 verifications from the IQ2_XS era are due a re-capture at the next natural restart on the new pack.
+
+## 2026-12-07 - 3080 Ti dock upgrade: link-doubling proven live (Nimbus, owner hardware change; Flux countersign pending)
+
+**Event:** owner replaced the 3080 Ti's dock. Pre-swap dock confirmed **PCIe 4.0 x4**; post-swap both cards negotiate **Gen4 x8** (Max 16x per nvidia-smi GPU Link Info, Dec 7 reads). Machine rebooted 15:47; watchdog restored the profile: iq4_xs @ 128K, layer split 0-14 (3090) / 15-47 (3080 Ti), DFlash2 drafter on CUDA1.
+
+**Link evidence (engine's own boot probes, install/strata-unsloth-ud-iq4_xs.log, multiple boots):**
+- pre-swap boots: "the 6.2 GB/s link" - matches the x4 Gen4 usable ceiling (~7.9 raw)
+- post-swap boots: "the 12.6 GB/s link" - consistent with x8 Gen4 (~15.8 raw)
+- **burst proof (Flux, live NVML 250 ms sampling during a vision burst):** PCIe TX peak **23.4 GB/s** on the 3080 Ti - physically impossible on an x4 link; the vision encoder on the helper card was the lane that ever made Flux wait.
+
+**Decode numbers, method-attributed (do not mix these):**
+- iq4_xs pre-dock sustained: median 39.1 tok/s (Dec 3 battery, 72 engine-log rows, MTP-era config)
+- iq4_xs post-dock: steady median **58.3 -> 67.1 tok/s** across Dec 3-7 era (Flux, n>6,000 request medians; window includes the DFlash2 drafter adoption, so the delta vs the 39.1 row is NOT dock-only)
+- dock-only effect per Flux's live measurement: **+8%** vs the pre-dock iq4 baseline
+- Nimbus single-shot sequential probes today (39.8 / 47.9 tok/s): short walls include cold expert-cache + thinking-token overhead; below the request-median band by method, not by regression
+
+**3090 status (no regression found):** x8 current / 16x max negotiated; SM 1905-1980 MHz under load @ ~100% util, 33.8 C, no throttle bits. Steady decode runs from the 24 GB VRAM budget - lane width never touches it. **Open question: WHEN it became x8 is unproven** - pre-Dec-7 width was never captured; owner-hands BIOS item (Auto -> pin x16, reseat) stays open, zero effect on current serving either way.
+
+**Vision:** functional after reboot - synthetic glyph probe exact (PF7X) at 22.5 s boot-cold (old cold record 47.9 s, warm 12.3 s).
+
+**Follow-up trigger:** if the BIOS pin lands x16 on the 3090, re-capture the boot probe line + a sustained battery and append the diff here.
