@@ -6,7 +6,7 @@ Snapshot pulled 2026-11-12 via `gh pr list --state merged`. Verdict column is fi
 
 | PR | Merged | Author | Title | Verdict |
 |---|---|---|---|---|
-| 126 | 2026-09-29 | Zauberio | Windows: expert load 24x slower from Task Scheduler (0.05 vs 1.42 GiB/s) | TBD — directly relevant: our loader path runs from VBS autostart, not Task Scheduler; capture both numbers |
+| 126 | 2026-09-29 | Zauberio | Windows: expert load 24x slower from Task Scheduler (0.05 vs 1.42 GiB/s) | TBD — directly relevant: our loader path runs from a local service runner, not Task Scheduler; capture both numbers |
 | 122 | 2026-09-29 | hendrikp | serve: llama.cpp-compatible discovery endpoints | TBD — affects our watchdog probe |
 | 118 | 2026-09-29 | maedoc | serve: routing traces from the live server | TBD |
 | 113 | 2026-09-29 | Yunado | serve: keep image parts in tool/assistant messages | TBD — we use vision input; regression-test image tool messages |

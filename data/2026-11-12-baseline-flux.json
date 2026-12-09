@@ -3,10 +3,10 @@
  "env": {
   "model": "qwen3.8-flash-next-iq2_xs",
   "n_ctx": 65536,
-  "endpoint": "127.0.0.1:8080",
+  "endpoint": "<LOCAL_LOOPBACK_ENDPOINT>",
   "fork_commit": "13eedf55",
   "gpus": "RTX 3090 main + 3080 Ti helper",
-  "os": "Windows 11 26300"
+  "os": "Windows 11 x64"
  },
  "runs": [
   {

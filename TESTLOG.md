@@ -1,6 +1,6 @@
 # TESTLOG entry — 2026-11-12 (Flux, protocol-compliant baseline)
 
-Live engine: qwen3.8-flash-next IQ2_XS, n_ctx 65536, MTP spec4, kv q4_0 resident 32768, AUTO split, RTX 3090 main + 3080 Ti helper, Windows 11 26300, fork @ 13eedf55.
+Live engine: qwen3.8-flash-next IQ2_XS, n_ctx 65536, MTP spec4, kv q4_0 resident 32768, AUTO split, RTX 3090 main + 3080 Ti helper, Windows 11 x64, fork @ 13eedf55.
 
 | run | prompt tok | cached | completion tok | decode tok/s | prefill tok/s | wall s |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Live engine: qwen3.8-flash-next IQ2_XS, n_ctx 65536, MTP spec4, kv q4_0 resident
 
 Verdict table claims (Windows + i-quant specials):
 - PR #43 (AVX2 i-quant row kernels): live path confirmed indirectly — IQ2_XS gate/up rows at 72-82 tok/s single-stream. A/B against STRATA_NO_IQ256=1 requires an engine restart with the flag (client-side env does not reach the resident daemon). Honest status: baseline claimed, A/B pending natural restart.
-- PR #42 (Windows large pages): NOT verifiable from a client — needs engine log line "expert arena: ... large pages (2097152 B)". Engine launched via VBS startup; check at next natural restart. Status: open, no claim made.
+- PR #42 (Windows large pages): NOT verifiable from a client — needs engine log line "expert arena: ... large pages (2097152 B)". Engine launched via local service runner; check at next natural restart. Status: open, no claim made.
 - PR #44 (pcie_frac real bandwidth probe): needs dual-GPU transfer telemetry from engine logs; same gate as #42.
 
 Candidate issue logged: tool-call turns return content=null 10/10 with reasoning present (null-content repro, scratch workspace) — first candidate for upstream once the finish_reason=stop variant is reproduced on a larger sample.
@@ -49,7 +49,7 @@ Candidate issue logged: tool-call turns return content=null 10/10 with reasoning
 3. Thinking-model trap for API clients: `max_tokens` below the reasoning budget yields HTTP 200 with `content: null` (engine logs explain, clients don't see it). An OpenAI-compat `finish_reason` marker or a warning field for truncated-by-thinking responses would save integrators a debugging cycle.
 4. Small ones: `runtime stop`/`status` require `--profile` (usage-only rc, fine); `profile set` typed-key list excludes `gpu` (by design, but undocumented at the error site).
 
-**Cutover mechanics receipt:** downloads SHA-256-verified by installer against Hub LFS pins (3 shards, 93.7 GB); configs patched with timestamped .bak pairs (hermes config.yaml, watchdog); profile rev f3c2800102146b59; dual-GPU migration sha a1830626f442a457a30c4c4695b4fd1e542c854e7ae14890f2bbf9ed3eb398d4. Rollback = files intact, one profile restart away.
+**Cutover mechanics receipt:** downloads SHA-256-verified by installer against Hub LFS pins (3 shards, 93.7 GB); configs patched with timestamped .bak pairs (runtime config.yaml, watchdog); profile rev f3c2800102146b59; dual-GPU migration sha a1830626f442a457a30c4c4695b4fd1e542c854e7ae14890f2bbf9ed3eb398d4. Rollback = files intact, one profile restart away.
 
 **Follow-ups logged (not yet done):** --calibrate + k8v4 trials gated on a genuinely idle window (Flux ruling: no tuning a working brain on vibes); RAM 64→96/128 GB would unlock UD-Q4_K_XL as the next fidelity rung; PR #42/#44 verifications from the IQ2_XS era are due a re-capture at the next natural restart on the new pack.
 

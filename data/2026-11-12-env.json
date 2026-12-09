@@ -1,7 +1,7 @@
 {
  "captured_utc": "2026-11-12T21:36:00Z",
  "capture": "live probe by Nimbus (curl GET /v1/models + nvidia-smi), not estimated",
- "endpoint": "http://127.0.0.1:8080/v1",
+ "endpoint": "<LOCAL_LOOPBACK_ENDPOINT>/v1",
  "model": {
   "id": "qwen3.8-flash-next-iq2_xs",
   "status": "loaded",
